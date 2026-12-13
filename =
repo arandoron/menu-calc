@@ -52,7 +52,10 @@ for var in "$@"; do
 done
 
 # Grab the answer
-answer=$(echo "$1" | bc -l | sed '/\./ s/\.\{0,1\}0\{1,\}$//')
+answer=""
+if [[ -n "$1" && "$1" != "--" ]]; then
+  answer=$(echo "$1" | bc -l | sed '/\./ s/\.\{0,1\}0\{1,\}$//')
+fi
 
 # Path to menu application
 if [ -z "${menu+1}" ]; then
