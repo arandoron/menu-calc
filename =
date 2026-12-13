@@ -54,7 +54,11 @@ done
 # Grab the answer
 answer=""
 if [[ -n "$1" && "$1" != "--" ]]; then
-  answer=$(echo "$1" | bc -l | sed '/\./ s/\.\{0,1\}0\{1,\}$//')
+  if command -v fend >/dev/null 2>&1; then
+    answer=$(fend -e "$1" 2>/dev/null)
+  else
+    answer=$(echo "$1" | bc -l | sed '/\./ s/\.\{0,1\}0\{1,\}$//')
+  fi
 fi
 
 # Path to menu application
