@@ -2,8 +2,6 @@
 
 A calculator for Rofi/dmenu(2)
 
-[Screencast](https://gfycat.com/SociableDopeyHerald)
-
 ## Installation
 
 ### GNU make
@@ -12,49 +10,17 @@ A calculator for Rofi/dmenu(2)
 sudo make install
 ```
 
-### Nix Flake
-
-This repository is a Nix flake. You can add this repo as an input to your Nix
-flake.
-
-```nix
-inputs.menucalc.url = "github:sumnerevans/menu-calc";
-```
-
-If you want to follow your own nixpkgs version:
-
-```nix
-inputs.menucalc = {
-  url = "github:sumnerevans/menu-calc";
-  inputs.nixpkgs.follows = "nixpkgs";
-};
-```
-
-And then use it like:
-
-```nix
-outputs = { ..., menucalc }: {
-  ...
-  menucalc.packages.x86_64-linux.menucalc
-  ...
-};
-```
-
-### Arch Linux AUR
-
-[menu-calc](https://aur.archlinux.org/packages/menu-calc/)
-
 ## Dependencies
 
-- [bc](https://www.archlinux.org/packages/extra/x86_64/bc/)
+- [fend](https://github.com/printfn/fend) or [bc](https://www.archlinux.org/packages/extra/x86_64/bc/)
 - [xclip](https://www.archlinux.org/packages/extra/x86_64/xclip/)
 - [Rofi](https://aur.archlinux.org/packages/rofi-git/) or
   dmenu[(2)](https://aur.archlinux.org/packages/dmenu2/)
 
 ## Usage
 
-`menu-calc` uses `bc` as the backend and will accept any operations `bc` is able
-to do:
+`menu-calc` uses `fend` as the default (and `bc` as the fallback) backend and will accept any
+operations `fend` are is to do:
 
     = -h
     = 4+4
@@ -62,6 +28,7 @@ to do:
     = 4^2
     = sqrt(4)
     = c(2)
+    = 45lbs in kg
 
 The answer can be copied to the clipboard and used for further calculations
 inside (or outside) Rofi/dmenu.
